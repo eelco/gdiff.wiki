@@ -5,13 +5,12 @@ In Haskell parametrized data types can serve as polymorphic containers. The best
 # How to `diff` lists.
 
 The `Fam` data type must mention the two list constructors `[]` and `(:)`:
-
 ``` haskell
 data Fam t ts
   Nil' :: Fam [a] Nil
   Cons' :: Fam a ts -> Fam [a] (a `Cons` [a] `Cons` Nil)
 ```
-The Family instance is straightforward:
+The `Family` instance is straightforward:
 ``` haskell
 instance Family Fam where
   Nil'  `decEq` Nil' = Just (unsafeCoerce Refl, Refl) -- TRUST ME!
@@ -23,8 +22,7 @@ instance Family Fam where
   string Nil' = "[]"
   string (Cons' d) = "[" ++ G.string d ++ "]"
 ```
-
-
+It remains to define how we can have a list of constructor descriptors for `[a]` given known descriptors for the constructors of `a`:
 ``` haskell
 instance (Type Fam a) => Type Fam [a] where
   constructors = Concr Nil' : [Abstr $ \(a : _) -> Cons' cc | Concr cc :: Con Fam a <- constructors]
