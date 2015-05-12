@@ -6,7 +6,7 @@ Normally `gdiff`'s `patch` operation is resulting in ADT-like data (i.e. _trees_
 
 this requires a `Monad`/`Applicative` that can be extracted. The technique is explained in the BoBConf presentation.
 
-## The interpret pure `EditScript` into an effectful route: `patchA :: (forall t ts . Fam t ts -> Fam t (Map a ts)) -> EditScript Fam t t -> t -> a t
+## The interpret pure `EditScript` into an effectful route: `patchA :: (forall t ts . Fam t ts -> Fam t (Map a ts)) -> EditScript Fam t t -> t -> a t`
 
 I have not been able to write this function yet, mostly due to the proof obligation `Append (Map a txs) (Map a tys) ~ Map a (Append txs tys)`
 
